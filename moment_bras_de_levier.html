@@ -174,8 +174,9 @@ const ax=W*.27,ay=H/2,bx=ax+l,by=ay,b=beta()*R,c=Math.cos(b),s=Math.sin(b),m=mom
 el('line',{x1:bx-2*W*c,y1:by+2*W*s,x2:bx+2*W*c,y2:by-2*W*s,stroke:'var(--mute)','stroke-width':1.5,'stroke-dasharray':'12 4 2 4'});
 // prolongement de la barre et angle
 el('line',{x1:bx,y1:by,x2:Math.min(bx+78,W-4),y2:by,stroke:'var(--mute)','stroke-width':1.5,'stroke-dasharray':'2 4'});
-if(Math.abs(b)>.01){const r=30;el('path',{d:`M${bx+r},${by}A${r},${r} 0 0 ${b>0?0:1} ${bx+r*c},${by-r*s}`,fill:'none',stroke:'var(--ink)','stroke-width':1.5});
-lab(bx+46*Math.cos(b/2),by-46*Math.sin(b/2),'β','var(--ink)')}
+if(Math.abs(b)>.01){const r=34,sb=b>0?1:-1,fl=Math.abs(b)>.3,be=fl?b-sb*.2:b;el('path',{d:`M${bx+r},${by}A${r},${r} 0 0 ${b>0?0:1} ${bx+r*Math.cos(be)},${by-r*Math.sin(be)}`,fill:'none',stroke:'var(--ink)','stroke-width':1.5});
+if(fl)tete(bx+r*c,by-r*s,b+sb*(Math.PI/2-.14),'var(--ink)',10);
+lab(bx+50*Math.cos(b/2),by-50*Math.sin(b/2),'β','var(--ink)')}
 // bati, barre, pivot
 for(let i=0;i<6;i++)el('line',{x1:ax-22+i*8,y1:ay+32,x2:ax-28+i*8,y2:ay+41,stroke:'var(--ink)','stroke-width':1.2});
 el('path',{d:`M${ax},${ay}V${ay+32}M${ax-24},${ay+32}H${ax+24}`,stroke:'var(--ink)','stroke-width':2.2,fill:'none'});
@@ -196,7 +197,7 @@ lab(ax-6,ay-20,'A','var(--ink)',{'text-anchor':'middle'});
 const tx=bx+f*c,ty=by-f*s;
 el('line',{x1:bx,y1:by,x2:bx+(f-9)*c,y2:by-(f-9)*s,stroke:'var(--f)','stroke-width':4});tete(tx,ty,b,'var(--f)',15);
 el('circle',{cx:bx,cy:by,r:4,fill:'var(--ink)'});
-{const g=Math.abs(s)<.01?-Math.sign(c):s>0?1:-1;lab(bx+(f-14)*c+17*s*g,by-(f-14)*s+17*c*g*1,'F','var(--f)')}
+{const g=Math.abs(s)<.01?-Math.sign(c):(s>0?1:-1)*(c>.01?-1:1);lab(bx+(f-14)*c+17*s*g,by-(f-14)*s+17*c*g*1,'F','var(--f)')}
 // moment
 if(ouvert&&Math.abs(m)>.01){const r=40,amp=(30+85*Math.abs(m)/(F*L))*R,sn=m>0?1:-1,a1=Math.PI-sn*amp/2,a2=Math.PI+sn*amp/2,P=a=>[ax+r*Math.cos(a),ay-r*Math.sin(a)],[x1,y1]=P(a1),ab=a2-sn*.18,[x2,y2]=P(ab),[x3,y3]=P(a2);
 el('path',{d:`M${x1},${y1}A${r},${r} 0 0 ${m>0?0:1} ${x2},${y2}`,fill:'none',stroke:'var(--m)','stroke-width':4});tete(x3,y3,a2+sn*(Math.PI/2-.15),'var(--m)',14);
