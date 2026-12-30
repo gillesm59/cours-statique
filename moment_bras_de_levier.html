@@ -84,6 +84,7 @@ button:disabled,input:disabled{opacity:.45;cursor:not-allowed}
 .fb{margin:0;font-size:15px}.fb b{font-weight:700}
 .cap{color:var(--m)!important}.fig .cap{font-size:26px}
 .lock{font-size:14px;color:var(--mute);margin:0}
+.v{position:relative;display:inline-block;margin-right:3px}.v::before{content:"";position:absolute;left:0;right:-3px;top:-1px;height:5px;background:currentColor;clip-path:polygon(0 38%,65% 38%,65% 0,100% 50%,65% 100%,65% 62%,0 62%)}
 [hidden]{display:none!important}
 .main{align-items:start}
 @media(max-width:899px){.figc{position:sticky;top:0;z-index:2;box-shadow:0 4px 12px rgba(0,0,0,.15)}}
@@ -94,7 +95,7 @@ button:disabled,input:disabled{opacity:.45;cursor:not-allowed}
 <header class="band"><div class="wrap">
 <div class="top"><h1>Moment d'une force et bras de levier</h1><button id="bTheme" aria-pressed="false">Mode sombre</button></div>
 <p>Une force d'intensité constante est appliquée au bout d'une barre de longueur <i>L</i>, en liaison pivot en <i>A</i>. On ne change que son inclinaison <i>β</i>. Que devient son moment en <i>A</i> ?</p>
-<div class="eq"><span><i>F</i> = 100 N</span><span><i>L</i> = 0,5 m</span><span>sens positif : autour de <i>z</i>, qui sort de l'écran</span></div>
+<div class="eq"><span>norme de la force <i class="v">F</i> : <i>F</i> = 100 N</span><span><i>L</i> = 0,5 m</span><span>sens positif : autour de <i>z</i>, qui sort de l'écran</span></div>
 
 <div class="main">
 <div class="card figc">
@@ -103,9 +104,9 @@ button:disabled,input:disabled{opacity:.45;cursor:not-allowed}
 
 <div class="ctl">
 <div class="card ctl" id="pred">
-<fieldset class="q" id="q1"><legend>1. Pour <i>β</i> = <span class="b0"></span>, le signe de <i>M<sub>A</sub></i> est :</legend>
+<fieldset class="q" id="q1"><legend>1. Pour <i>β</i> = <span class="b0"></span>, le signe de <i>M<sub>A,<span class="v">F</span></sub></i> est :</legend>
 <div class="btns"><button data-v="1" aria-pressed="false">positif</button><button data-v="-1" aria-pressed="false">négatif</button></div></fieldset>
-<fieldset class="q" id="q2"><legend>2. Si <i>β</i> passe de <span class="b0"></span> à <span class="b1"></span>, la valeur absolue de <i>M<sub>A</sub></i> :</legend>
+<fieldset class="q" id="q2"><legend>2. Si <i>β</i> passe de <span class="b0"></span> à <span class="b1"></span>, la valeur absolue de <i>M<sub>A,<span class="v">F</span></sub></i> :</legend>
 <div class="btns"><button data-v="1" aria-pressed="false">augmente</button><button data-v="-1" aria-pressed="false">diminue</button></div></fieldset>
 <button class="pri" id="bVoir" disabled>Vérifier ma prédiction</button>
 </div>
@@ -117,11 +118,11 @@ button:disabled,input:disabled{opacity:.45;cursor:not-allowed}
 </div>
 <div class="card figs">
 <div class="fig a"><span>Bras de levier : distance de <i>A</i> à la droite d'action</span><b><i>d</i> = <i>L</i>.|sin <i>β</i>| = <em id="vd"></em></b></div>
-<div class="fig"><span>Moment en <i>A</i></span><b class="cap"><i>M<sub>A</sub></i> = <em id="vm"></em></b><span id="vs"></span></div>
+<div class="fig"><span>Moment en <i>A</i></span><b class="cap"><i>M<sub>A,<span class="v">F</span></sub></i> = <em id="vm"></em></b><span id="vs"></span></div>
 </div>
 </div>
 <div class="card" id="gBox" hidden>
-<h3>Moment <i>M<sub>A</sub></i> (N.m) en fonction de <i>β</i></h3>
+<h3>Moment <i>M<sub>A,<span class="v">F</span></sub></i> (N.m) en fonction de <i>β</i></h3>
 <svg id="courbe" class="ch" role="img" aria-label="Courbe du moment en A en fonction de bêta"></svg>
 </div>
 </div>
@@ -132,8 +133,8 @@ button:disabled,input:disabled{opacity:.45;cursor:not-allowed}
 <div>
 <h2>Ce qu'il faut retenir</h2>
 <ul class="props">
-<li>Le moment vaut <b><i>M<sub>A</sub></i> = ± <i>F</i>.<i>d</i></b>, où <i>d</i> est la distance de <i>A</i> à la <b>droite d'action</b>, et non la distance de <i>A</i> au point d'application.</li>
-<li>Ici, <b><i>M<sub>A</sub></i> = <i>F</i>.<i>L</i>.sin <i>β</i></b> : la force ne change pas d'intensité, seul le bras de levier change.</li>
+<li>Le moment vaut <b><i>M<sub>A,<span class="v">F</span></sub></i> = ± <i>F</i>.<i>d</i></b>, où <i>d</i> est la distance de <i>A</i> à la <b>droite d'action</b>, et non la distance de <i>A</i> au point d'application.</li>
+<li>Ici, <b><i>M<sub>A,<span class="v">F</span></sub></i> = <i>F</i>.<i>L</i>.sin <i>β</i></b> : la force ne change pas d'intensité, seul le bras de levier change.</li>
 <li>Le moment est maximal en valeur absolue quand la force est <b>perpendiculaire</b> à la barre : <i>d</i> = <i>L</i>.</li>
 <li>Il est nul quand la droite d'action <b>passe par <i>A</i></b> : <i>d</i> = 0.</li>
 <li>Le signe est donné par le sens dans lequel la force tend à faire tourner la barre autour de <i>z</i>.</li>
@@ -162,14 +163,14 @@ const moment=b=>F*L*Math.sin(b*R);
 function outil(svg,H){const W=svg.clientWidth;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);svg.style.height=H+'px';svg.textContent='';
 const el=(t,a,txt)=>{const e=document.createElementNS(NS,t);for(const k in a)e.setAttribute(k,a[k]);if(txt!=null)e.textContent=txt;svg.appendChild(e);return e};
 const lab=(x,y,t,c,a={})=>{const e=el('text',{x,y,fill:c,class:'h','font-weight':600,'text-anchor':'middle','dominant-baseline':'central',...a});e.style.fontSize='17px';e.style.fontStyle='italic';
-const [p,s]=t.split('_');e.textContent=p;if(s){const q=document.createElementNS(NS,'tspan');q.textContent=s;q.setAttribute('dy','5');q.style.fontSize='12px';e.appendChild(q)}return e};
+const fl=t.endsWith('>');const [p,s]=t.replace('>','').split('_');e.textContent=p;if(s){const q=document.createElementNS(NS,'tspan');q.textContent=s;q.setAttribute('dy','5');q.style.fontSize='12px';e.appendChild(q)}if(fl){const b=e.getExtentOfChar(e.getNumberOfChars()-1),y0=b.y+b.height*.1,x2=b.x+b.width+2;el('path',{d:`M${b.x},${y0}H${x2}m-3.5,-2.6l3.5,2.6l-3.5,2.6`,fill:'none',stroke:c,'stroke-width':1.3})}return e};
 const tete=(x,y,a,c,s=12)=>{const p=(r,t)=>`${x+r*Math.cos(t)},${y-r*Math.sin(t)}`;el('polygon',{points:`${p(0,0)} ${p(s,a+Math.PI-.42)} ${p(s,a+Math.PI+.42)}`,fill:c})};
 return {W,H,el,lab,tete}}
 function figure(){
 const svg=$('fig'),w=svg.clientWidth;if(!w)return;
 const l=Math.min(w*.46,330),f=Math.min(l*.5,120),h=2*Math.max(f+34,l/2+24);
 const {W,H,el,lab,tete}=outil(svg,h);
-const ax=W*.27,ay=H/2,bx=ax+l,by=ay,b=beta()*R,c=Math.cos(b),s=Math.sin(b),m=moment(beta());
+const ax=W*(W<420?.295:.27),ay=H/2,bx=ax+l,by=ay,b=beta()*R,c=Math.cos(b),s=Math.sin(b),m=moment(beta());
 // droite d'action
 el('line',{x1:bx-2*W*c,y1:by+2*W*s,x2:bx+2*W*c,y2:by-2*W*s,stroke:'var(--mute)','stroke-width':1.5,'stroke-dasharray':'12 4 2 4'});
 // prolongement de la barre et angle
@@ -197,11 +198,11 @@ lab(ax-6,ay-20,'A','var(--ink)',{'text-anchor':'middle'});
 const tx=bx+f*c,ty=by-f*s;
 el('line',{x1:bx,y1:by,x2:bx+(f-9)*c,y2:by-(f-9)*s,stroke:'var(--f)','stroke-width':4});tete(tx,ty,b,'var(--f)',15);
 el('circle',{cx:bx,cy:by,r:4,fill:'var(--ink)'});
-{const g=Math.abs(s)<.01?-Math.sign(c):(s>0?1:-1)*(c>.01?-1:1);lab(bx+(f-14)*c+17*s*g,by-(f-14)*s+17*c*g*1,'F','var(--f)')}
+{const g=Math.abs(s)<.01?-Math.sign(c):(s>0?1:-1)*(c>.01?-1:1);lab(bx+(f-14)*c+17*s*g,by-(f-14)*s+17*c*g*1,'F>','var(--f)')}
 // moment
 if(ouvert&&Math.abs(m)>.01){const r=40,amp=(30+85*Math.abs(m)/(F*L))*R,sn=m>0?1:-1,a1=Math.PI-sn*amp/2,a2=Math.PI+sn*amp/2,P=a=>[ax+r*Math.cos(a),ay-r*Math.sin(a)],[x1,y1]=P(a1),ab=a2-sn*.18,[x2,y2]=P(ab),[x3,y3]=P(a2);
 el('path',{d:`M${x1},${y1}A${r},${r} 0 0 ${m>0?0:1} ${x2},${y2}`,fill:'none',stroke:'var(--m)','stroke-width':4});tete(x3,y3,a2+sn*(Math.PI/2-.15),'var(--m)',14);
-lab(ax-r-21,ay,'M_A','var(--m)')}
+lab(ax-r-7,ay,'M_A,F>','var(--m)',{'text-anchor':'end'})}
 // z sortant
 el('circle',{cx:20,cy:22,r:9,fill:'var(--panel)',stroke:'var(--ink)','stroke-width':1.8});el('circle',{cx:20,cy:22,r:2.8,fill:'var(--ink)'});lab(41,22,'z','var(--ink)');
 el('path',{d:'M35,11h11m-4,-3l4,3l-4,3',fill:'none',stroke:'var(--ink)','stroke-width':1.3});
